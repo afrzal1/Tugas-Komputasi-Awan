@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — FacilityBook</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Identical Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge sm" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <span class="brand-name">FacilityBook</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="book.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>
+          <span>Facilities</span>
+        </a>
+        <a href="bookings.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+          <span>My Bookings</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Admin</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="sidebarAvatar" class="user-avatar">JD</div>
+          <div class="user-meta">
+            <div id="sidebarUserName" class="user-name">Jane Doe</div>
+            <div id="sidebarUserRole" class="user-role">Admin</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="icon-btn" title="Logout" aria-label="Logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section class="welcome-banner">
+        <h1 id="welcomeTitle">Welcome back!</h1>
+        <p id="welcomeDate">Campus Facility Booking Portal</p>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Available Facilities</div>
+            <div id="statAvailable" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path></svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">My Active Bookings</div>
+            <div id="statActiveBookings" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Upcoming Schedule</div>
+            <div id="statUpcoming" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon slate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Browse Facilities</h2>
+
+      <form id="facilityFilterForm" class="filter-card">
+        <div class="input-wrapper">
+          <span class="input-icon-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control input-with-icon-left"
+            placeholder="Search facility name or location..."
+          />
+        </div>
+
+        <div class="filter-row">
+          <div class="form-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="All">All</option>
+              <option value="Lab">Lab</option>
+              <option value="Classroom">Classroom</option>
+              <option value="Auditorium">Auditorium</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dateFilter">Date</label>
+            <input type="date" id="dateFilter" class="form-control" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+
+      <section id="facilitiesGrid" class="facilities-grid"></section>
+    </main>
+  </div>
+
+  <!-- Facility Detail Modal -->
+  <div id="facilityDetailModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="detailTitle">Facility Detail</h3>
+        <button id="closeDetailModal" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="detailImage" src="" alt="Facility preview" class="facility-thumb" style="border-radius:8px;margin-bottom:16px;" />
+        <div class="detail-kv"><span>Category</span><span id="detailCategory">-</span></div>
+        <div class="detail-kv"><span>Location</span><span id="detailLocation">-</span></div>
+        <div class="detail-kv"><span>Capacity</span><span id="detailCapacity">-</span></div>
+        <div class="detail-kv"><span>Status</span><span id="detailStatus">-</span></div>
+        <p id="detailDescription" style="margin-top:14px;font-size:13px;color:#475569;"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="detailOkBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
